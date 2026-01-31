@@ -1,0 +1,45 @@
+{% extends 'blog/base.html' %}
+{% load common %}
+
+
+{% block title %}
+    Search
+{% endblock title %}
+
+
+{% block content %}
+    {% if query %}
+        <h1>Posts containing "{{ query }}"</h1>
+        <h3>
+            {% with results.count as total_count %}
+            Found {{ total_count }} result{{ total_count|pluralize }}
+            {% endwith %}
+        </h3>
+
+
+        {% for post in results %}
+            <h4>
+                <a href="{{ post.get_absolute_ulr }}">
+                    {{ post.title }}
+                </a>
+            </h4>
+
+            {{ post.body|markdown|truncatewords_html:12 }}
+        {% empty %}
+            There are no results for your query.
+        {% endfor %}
+
+        <p><a href="{% url "blog:post_search" %}">Search again</a></p>
+
+    {% else %}
+
+        <h1>Search for posts</h1>
+        <form action="" method="get">
+            {{ form.as_p }}
+            <input type="submit" value="Search"></input>
+        </form>
+    {% endif %}
+{% endblock content %}
+
+
+
